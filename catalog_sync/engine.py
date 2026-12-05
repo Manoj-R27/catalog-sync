@@ -160,7 +160,8 @@ def build_products(table, normalizer, issues: list[Issue]) -> list[ProductRec]:
             if any(_text(v) for v in vals):
                 issues.append(Issue("warning", "product", table.sheet, rownum, "name", "Row has data but no product name; ignored."))
             continue
-        norm = normalizer(name, table.get(row, "unit"))
+        extra_name = _text(table.get(row, "name_extra"))
+        norm = normalizer(" ".join(part for part in (name, extra_name) if part), table.get(row, "unit"))
         if not norm.text:
             issues.append(Issue("warning", "product", table.sheet, rownum, "name", "Product name has no usable words after cleaning; ignored.", name))
             continue

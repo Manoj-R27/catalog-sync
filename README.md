@@ -51,7 +51,7 @@ Prints the sheet, header row and which column was mapped to each field (or the f
 ## Results on the assignment data
 
 - Dry run: 9 farmer rows; 1 auto-matched; 4 manual review; 4 unmatched; 0 data issues.
-- Real run: 9 farmer rows; 1 matched; 4 manual review; 4 unmatched; 1 product updated; integrity PASS.
+- Real run: 9 farmer rows; 1 auto-matched; 4 manual review; 4 unmatched; 1 product updated; integrity PASS.
 
 ## How matching works
 

@@ -118,6 +118,43 @@ def test_custom_column_names_via_config(tmp_path):
     assert row == ["Tomato 500 g", 45, 35, 15]
 
 
+def test_extra_product_name_column_contributes_to_pack_size_guard(tmp_path):
+    from openpyxl import Workbook
+    import yaml
+
+    product = Workbook()
+    ws = product.active
+    ws.append(["Parent Name", "Variant", "Sale Price", "MRP", "Stock", "Unit"])
+    ws.append(["Test Item", "500 g", None, None, None, "g"])
+    product_path = tmp_path / "product.xlsx"
+    product.save(product_path)
+
+    farmer = Workbook()
+    ws = farmer.active
+    ws.append(["Product", "Sale", "Retail", "Delivered", "Unit"])
+    ws.append(["Test Item 1 kg", None, None, None, "kg"])
+    farmer_path = tmp_path / "farmer.xlsx"
+    farmer.save(farmer_path)
+
+    config_path = tmp_path / "config.yaml"
+    config_path.write_text(yaml.safe_dump({
+        "product_file": {"columns": {
+            "name": ["Parent Name"], "name_extra": ["Variant"], "sale_price": ["Sale Price"],
+            "mrp": ["MRP"], "stock": ["Stock"], "unit": ["Unit"],
+        }},
+        "farmer_file": {"columns": {
+            "name": ["Product"], "sale_price": ["Sale"], "mrp": ["Retail"],
+            "delivered_qty": ["Delivered"], "unit": ["Unit"],
+        }},
+    }))
+
+    res = run_sync(load_config(config_path), product_path, farmer_path, tmp_path / "out", dry_run=True)
+
+    assert res.results[0].status == "review"
+    assert "pack size differs" in res.results[0].reason
+    assert res.results[0].candidates[0].size_status == "mismatch"
+
+
 def test_zip_bomb_guard(tmp_path):
     import zipfile
     from catalog_sync.tables import check_archive_safety
