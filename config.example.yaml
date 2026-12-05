@@ -1,0 +1,19 @@
+# Author: Manoj R (https://github.com/Manoj-R27)
+# Copyright (c) 2026 Manoj R. Submitted for evaluation; all rights reserved.
+# Copy to config.yaml and pass with --config config.yaml
+# Only list what differs from catalog_sync/default_config.yaml.
+
+product_file:
+  # sheet: "Products"
+  columns:
+    name: [Product Name]
+    # mrp: [MRP]
+
+farmer_file:
+  columns:
+    delivered_qty: [Delivered Quantity]
+
+matching:
+  auto_threshold: 90      # stricter = more rows go to manual review
+  synonyms:
+    thakkali: tomato      # add local names you see in the farmer file

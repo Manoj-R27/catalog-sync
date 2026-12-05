@@ -1,0 +1,84 @@
+# Author: Manoj R (https://github.com/Manoj-R27)
+# Copyright (c) 2026 Manoj R. Submitted for evaluation; all rights reserved.
+# Default configuration. Your own config file only needs the keys you want to
+# change; everything is merged over these defaults.
+
+product_file:
+  sheet: null            # null = first sheet that contains the required columns
+  header_row: auto       # "auto" scans the first 40 rows, or give a row number
+  columns:               # each field lists accepted header names (case/punctuation-insensitive)
+    name:       [product name, product, item name, item, name, title, product title]
+    sale_price: [sale price, selling price, sp, offer price, price]
+    mrp:        [mrp, maximum retail price, list price]
+    stock:      [stock quantity, stock qty, stock, quantity, qty, inventory, available quantity]
+    id:         [sku, product id, item code, product code, code, id]   # optional
+    unit:       [unit, uom, pack size, size, weight, unit size]        # optional, used only if it contains a number
+
+farmer_file:
+  sheet: null
+  header_row: auto
+  columns:
+    name:          [product name, product, item name, item, name, produce, commodity]
+    sale_price:    [sale price, updated sale price, new sale price, selling price, sp, price]
+    mrp:           [mrp, updated mrp, new mrp, maximum retail price]
+    delivered_qty: [delivered quantity, delivered qty, qty delivered, quantity delivered, delivered, received quantity, quantity, qty]
+    id:            [sku, product id, item code, product code, code, id]
+    unit:          [unit, uom, pack size, size, weight, unit size]
+
+matching:
+  auto_threshold: 88          # score needed to update automatically (0-100)
+  min_margin: 8               # ...and it must beat the runner-up by this many points
+  clear_winner_score: 80      # lower score is accepted only if the margin is large
+  clear_winner_margin: 25
+  review_threshold: 65        # below this a row is reported as unmatched
+  top_candidates: 3           # candidates listed per review/unmatched row
+  allow_auto_when_size_on_one_side: false
+  stopwords: [fresh, the, of, and, pack, pkt, packet, premium, grade, quality, new]
+  synonyms:                   # phrase -> canonical phrase (applied after plural-stripping)
+    tamatar: tomato
+    aloo: potato
+    pyaz: onion
+    kanda: onion
+    bhindi: okra
+    lady finger: okra
+    ladyfinger: okra
+    baingan: brinjal
+    eggplant: brinjal
+    aubergine: brinjal
+    gobhi: cauliflower
+    gobi: cauliflower
+    palak: spinach
+    dhania: coriander
+    methi: fenugreek
+    adrak: ginger
+    lehsun: garlic
+    nimbu: lemon
+    chilly: chilli
+    mirch: chilli
+    shimla mirch: capsicum
+    bell pepper: capsicum
+    kela: banana
+    aam: mango
+    seb: apple
+    nariyal: coconut
+    kheera: cucumber
+    gajar: carrot
+    mooli: radish
+    lauki: bottle gourd
+    doodh: milk
+    dahi: curd
+    yogurt: curd
+    yoghurt: curd
+    gur: jaggery
+
+behavior:
+  price_conflict: last        # several farmer rows hit one product: last | first | max | min
+  warn_sale_above_mrp: true
+
+limits:
+  max_uncompressed_mb: 500    # refuse archives/workbooks that expand beyond this
+  max_compression_ratio: 200
+
+output:
+  updated_suffix: _updated    # <original name>_updated.xlsx
+  report_name: Reconciliation_Report.xlsx

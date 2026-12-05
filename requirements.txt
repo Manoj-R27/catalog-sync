@@ -1,0 +1,8 @@
+# Author: Manoj R (https://github.com/Manoj-R27)
+# Copyright (c) 2026 Manoj R. Submitted for evaluation; all rights reserved.
+openpyxl>=3.1
+rapidfuzz>=3.0
+PyYAML>=6.0
+pandas>=2.0        # only used to read legacy .xls / .csv farmer extracts
+xlrd>=2.0.1         # legacy .xls support
+pytest>=7.0        # tests only

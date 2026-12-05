@@ -1,0 +1,29 @@
+# Author: Manoj R (https://github.com/Manoj-R27)
+# Copyright (c) 2026 Manoj R. Submitted for evaluation; all rights reserved.
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
+secrets*
+credentials*
+config.yaml
+.vscode/
+.idea/
+real_data/
+output/
+
+# Never commit real business data.
+*.xlsx
+*.xlsm
+*.xls
+!examples/**/*.xlsx
+!examples/**/*.xlsm
+!examples/**/*.xls
