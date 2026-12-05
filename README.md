@@ -50,8 +50,14 @@ Prints the sheet, header row and which column was mapped to each field (or the f
 
 ## Results on the assignment data
 
-- Dry run: 9 farmer rows; 1 auto-matched; 4 manual review; 4 unmatched; 0 data issues.
-- Real run: 9 farmer rows; 1 auto-matched; 4 manual review; 4 unmatched; 1 product updated; integrity PASS.
+- Dry run: 9 farmer rows; 2 auto-matched; 3 manual review; 4 unmatched; 0 data issues.
+- Real run: 9 farmer rows; 2 auto-matched; 3 manual review; 4 unmatched; 2 products updated; integrity PASS.
+
+## Assumptions and notes
+
+- Delivered Quantity is added to Stock exactly as given; no unit conversion is applied. Where the farmer unit (kg, bundle) differs from the catalogue pack, a conversion rule would be needed.
+- The catalogue stores variant/pack text in a separate (Devanagari) column; the optional name_extra setting appends it before normalisation so the pack-size check can protect against wrong matches.
+- Ambiguous items are never auto-applied; they are listed in the Manual Review sheet.
 
 ## How matching works
 
